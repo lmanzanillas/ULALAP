@@ -307,6 +307,13 @@ void UlalapMaterials::Construct()
     // LAr
     // ------------------------------------------------------------------------
     nistManager->FindOrBuildMaterial("G4_lAr");
+
+    G4Material* lAr = nistManager->BuildMaterialWithNewDensity(
+    	"G4_lAr_87K",        // new name (must not already exist)
+	"G4_lAr",            // base material
+	1.3954*g/cm3,        // density at 87.3 K (pass 0 to keep 1.396 g/cm3)
+   	87.3*kelvin,         // temperature
+    	1.0*atmosphere);    
     // ------------------------------------------------------------------------
     // Silicon Oil
     // ------------------------------------------------------------------------

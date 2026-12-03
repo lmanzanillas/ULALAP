@@ -104,7 +104,7 @@ fd2LogicVolume(nullptr)
   materialConstruction = new UlalapMaterials;
   DefineMaterials();
   data_output_directory = "./";  
-  fd2Material = G4Material::GetMaterial("G4_lAr");
+  fd2Material = G4Material::GetMaterial("G4_lAr_87K");
   fShieldingMaterial = G4Material::GetMaterial("G4_AIR");
   materialShieldingWaffle = G4Material::GetMaterial("G4_WATER");
   materialNeutronCapture = G4Material::GetMaterial("Gd2O3_Powder");
