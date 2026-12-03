@@ -238,8 +238,9 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep) {
    
            trackInfo->SetEnteredTarget1Neutron(true);
        }
-   
-       // --- Gammas ---
+  
+       /* 
+       //Remove this part since duplicated --- Gammas ---
        else if (particleDef == G4Gamma::Definition() && !trackInfo->HasEnteredTarget1Gamma())
        {
            if (fEventAction)
@@ -251,8 +252,34 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep) {
    
            trackInfo->SetEnteredTarget1Gamma(true);
        }
+       */
     }
+    //Neutron capture information
+    if (particleDef == G4Neutron::Definition()) {
+    	const G4VProcess* proc = theStep->GetPostStepPoint()->GetProcessDefinedStep();
+	if (proc && (proc->GetProcessName() == "nCapture" ||
+             proc->GetProcessName() == "nCaptureHP")){
 
+        	G4String volName = thePrePV ? thePrePV->GetName() : "none";
+	        G4double eNeutron = theStep->GetPreStepPoint()->GetKineticEnergy() / eV;
+	        G4ThreeVector pos = theStep->GetPostStepPoint()->GetPosition();
+	        G4double t = theStep->GetPostStepPoint()->GetGlobalTime() / us;
+
+        	// Daughter nucleus from the secondaries produced in this step
+	        G4int Z = 0, A = 0;
+        	const auto* secs = theStep->GetSecondaryInCurrentStep();
+	        for (const auto* sec : *secs) {
+        	    const G4ParticleDefinition* def = sec->GetDefinition();
+	            if (def->GetParticleType() == "nucleus") {
+        	        Z = def->GetAtomicNumber();
+                	A = def->GetAtomicMass();
+	            }
+       	 	}
+
+        	fEventAction->AddInfoNeutronCapture(volName, Z, A, eNeutron,
+                                            pos.x() / cm, pos.y() / cm, pos.z() / cm, t);
+    	}
+    }
 
     /* -------------  end filter   -------------------- */
 

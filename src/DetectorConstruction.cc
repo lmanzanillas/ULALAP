@@ -497,13 +497,14 @@ void DetectorConstruction::DefineMaterials(){
   materialFR4 = G4Material::GetMaterial("FR4");
   //materialB4C = G4Material::GetMaterial("FLEXIBORE");
   materialB4C = G4Material::GetMaterial("MinwaxGdComposite");
-  materialSteel = G4Material::GetMaterial("Steel_EN8");
+  materialSteel = G4Material::GetMaterial("Steel_S460ML_Full");
   materialSS304L = G4Material::GetMaterial("Steel_SS304L");
   materialPUfoam = G4Material::GetMaterial("PU_foam");
   materialPlywood = G4Material::GetMaterial("Plywood");
   materialAcrylic = G4Material::GetMaterial("Acrylic");
   materialAlCryostat = G4Material::GetMaterial("Aluminium_6061");
-  materialRock = G4Material::GetMaterial("G4_CONCRETE");
+  materialRock = G4Material::GetMaterial("DUNE_rock");
+  materialShotcrete = G4Material::GetMaterial("Shotcrete");
   materialTitanium = G4Material::GetMaterial("titanium");
   //materialLead = G4Material::GetMaterial("G4_Pb");
 
@@ -614,17 +615,17 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4double box_air_cavern_y = box_shielding_inner_B4C_y + 0.1*m;
   G4double box_air_cavern_z = box_shielding_inner_B4C_z + 0.5*m;
   //Rock box
-  G4double box_rock_x = box_air_cavern_x + 10*m;
-  G4double box_rock_y = box_air_cavern_y + 10*m;
-  G4double box_rock_z = box_air_cavern_z + 10*m;
+  G4double box_Shotcrete_x = box_air_cavern_x + 15*cm;
+  G4double box_Shotcrete_y = box_air_cavern_y + 15*cm;
+  G4double box_Shotcrete_z = box_air_cavern_z + 15*cm;
 
   //World box
   fWorldBox = new G4Box("World",halfSizeCavernFD2X,halfSizeCavernFD2Y,halfSizeCavernFD2Z);
   logicWorldBox = new G4LogicalVolume(fWorldBox,materialRock,"World",0,0,0);
   physicWorldBox = new G4PVPlacement(0,G4ThreeVector(),logicWorldBox,"World",0,false,0);
   //Rock Box
-  G4Box* rockBox = new G4Box("RockBox", box_rock_x, box_rock_y, box_rock_z);
-  logicRockBox = new G4LogicalVolume(rockBox,materialRock,"Rock",0,0,0);
+  G4Box* ShotcreteBox = new G4Box("ShotcreteBox", box_Shotcrete_x, box_Shotcrete_y, box_Shotcrete_z);
+  logicShotcreteBox = new G4LogicalVolume(ShotcreteBox,materialShotcrete,"Rock",0,0,0);
   //The experimental cavern
   G4Box* cavernBox = new G4Box("CavernBox",box_air_cavern_x, box_air_cavern_y, box_air_cavern_z);
   logicCavern = new G4LogicalVolume(cavernBox,materialAir,"Cavern",0,0,0);
@@ -946,7 +947,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
        //place rock cavern inside world   
   	 new G4PVPlacement(0, 
 		G4ThreeVector(0,0,0),
-		logicRockBox,
+		logicShotcreteBox,
 		"rock_"+std::to_string(1),
 		logicWorldBox,false,1,false);
 	 //place cavern hall inside rock 
@@ -954,7 +955,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 		G4ThreeVector(0,0,0),
 		logicCavern,
 		"cavern_"+std::to_string(1),
-		logicRockBox,false,1,false);
+		logicShotcreteBox,false,1,false);
 	 //place shielding inside cavern 
 	 new G4PVPlacement(0, 
 		G4ThreeVector(0,0,box_air_cavern_z - shieldingThickness/2 - 5*cm),
@@ -1447,7 +1448,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
          //place rock cavern inside world   
   	 new G4PVPlacement(0, 
 		G4ThreeVector(0,0,0),
-		logicRockBox,
+		logicShotcreteBox,
 		"rock_"+std::to_string(1),
 		logicWorldBox,false,1,false);
 	 //place cavern hall inside rock 
@@ -1455,7 +1456,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 		G4ThreeVector(0,0,0),
 		logicCavern,
 		"cavern_"+std::to_string(1),
-		logicRockBox,false,1,false);
+		logicShotcreteBox,false,1,false);
 	 //place shielding inside cavern 
 	 new G4PVPlacement(0, 
 		G4ThreeVector(0,0,box_air_cavern_z - shieldingThickness/2 - 5*cm),

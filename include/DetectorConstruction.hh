@@ -170,6 +170,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4Material* materialPlywood;
     G4Material* materialAlCryostat;
     G4Material* materialRock;
+    G4Material* materialShotcrete;
     G4Material* materialFR4;
     G4Material* materialB4C;
     G4Material* materialAcrylic;
@@ -189,7 +190,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4LogicalVolume* logicSteelSupport;
     G4LogicalVolume* logicSteelSupportHorizontal;
     G4LogicalVolume* logicSteelSupportTop;
-    G4LogicalVolume* logicRockBox;
+    G4LogicalVolume* logicShotcreteBox;
     G4LogicalVolume* logicCavern;
     G4LogicalVolume* logicshieldingBoxB4C;
     G4LogicalVolume* logicShieldingBoxLongLatWall;

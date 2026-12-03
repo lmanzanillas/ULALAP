@@ -163,7 +163,22 @@ void EventAction::AddNeutronKinAtLAr(G4double kinEneutron,
     analysisManager->AddNtupleRow(5);
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-// Add gamma kin E at LAr 
+// Add detailed info about neutron captures
+void EventAction::AddInfoNeutronCapture(G4String volume, G4int Z, G4int A, G4double eNeutron,
+                                        G4double x, G4double y, G4double z, G4double t) {
+    auto analysisManager = G4AnalysisManager::Instance();
+    analysisManager->FillNtupleIColumn(6, 0, eventNumber);
+    analysisManager->FillNtupleSColumn(6, 1, volume);
+    analysisManager->FillNtupleIColumn(6, 2, Z);
+    analysisManager->FillNtupleIColumn(6, 3, A);
+    analysisManager->FillNtupleDColumn(6, 4, eNeutron);
+    analysisManager->FillNtupleDColumn(6, 5, x);
+    analysisManager->FillNtupleDColumn(6, 6, y);
+    analysisManager->FillNtupleDColumn(6, 7, z);
+    analysisManager->FillNtupleDColumn(6, 8, t);
+    analysisManager->AddNtupleRow(6);
+}
+/*
 void EventAction::AddGammaKinAtLAr(G4double kinEg,
                                    G4double xLAr, G4double yLAr, G4double zLAr,
                                    G4double dirX, G4double dirY, G4double dirZ)
@@ -179,6 +194,7 @@ void EventAction::AddGammaKinAtLAr(G4double kinEg,
     analysisManager->FillNtupleDColumn(6, 7, dirZ);
     analysisManager->AddNtupleRow(6);
 }
+*/
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 // End of Event Action
 void EventAction::EndOfEventAction(const G4Event* myEvent) {

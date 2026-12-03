@@ -138,7 +138,13 @@ void UlalapMaterials::Construct()
     // ------------------------------------------------------------------------
     // Air
     // ------------------------------------------------------------------------
-    nistManager->FindOrBuildMaterial("G4_AIR"); 
+    nistManager->FindOrBuildMaterial("G4_AIR");
+    G4Element* V  = nistManager->FindOrBuildElement("V");
+    G4Element* Ca = nistManager->FindOrBuildElement("Ca");
+    G4Element* Na = nistManager->FindOrBuildElement("Na");
+    G4Element* Mo = nistManager->FindOrBuildElement("Mo");
+    G4Element* Nb = nistManager->FindOrBuildElement("Nb");
+
     
     density = 1.2929e-03 *g/cm3;  // at 20 degree
     
@@ -220,10 +226,43 @@ void UlalapMaterials::Construct()
     //water_borated->AddElement (B10el , 3.*perCent);
     water_borated->GetIonisation()->SetMeanExcitationEnergy(75.6*eV); // ESTAR calculated mean excitation energy
 
+    
+    density = 2.4 * g/cm3;
+    G4Material* Shotcrete = new G4Material("Shotcrete", density, 11);
+
+    // Mass fractions normalized from sum = 9999 (total = 1.000000)
+    Shotcrete->AddElement(O,  5654); // ~56.55%
+    Shotcrete->AddElement(Ca, 2106); // ~21.06%
+    Shotcrete->AddElement(C,  1201); // ~12.01%
+    Shotcrete->AddElement(H,   472); //  ~4.72%
+    Shotcrete->AddElement(Si,  417); //  ~4.17%
+    Shotcrete->AddElement(Al,   51); //  ~0.51%
+    Shotcrete->AddElement(Mg,   38); //  ~0.38%
+    Shotcrete->AddElement(K,    28); //  ~0.28%
+    Shotcrete->AddElement(Fe,   13); //  ~0.13%
+    Shotcrete->AddElement(Na,   12); //  ~0.12%
+    Shotcrete->AddElement(N,     7); //  ~0.07%
+
+
+    //Dune rock
+    G4Material* DUNE_rock = new G4Material("DUNE_rock", 2.65 * g/cm3, 10);
+
+    DUNE_rock->AddElement(O,  5874);
+    DUNE_rock->AddElement(Si, 1985);
+    DUNE_rock->AddElement(H,   900);
+    DUNE_rock->AddElement(Al,  494);
+    DUNE_rock->AddElement(Mg,  358);
+    DUNE_rock->AddElement(K,   155);
+    DUNE_rock->AddElement(Fe,  150);
+    DUNE_rock->AddElement(Na,   69);
+    DUNE_rock->AddElement(Ca,   11);
+    DUNE_rock->AddElement(Mn,    3);
 
     //
     // DEFINE GRAPHITE IN MULTIPLE WAYS
     //
+    
+
 
     //NIST Graphite
     nistManager->FindOrBuildMaterial("G4_GRAPHITE");
@@ -427,9 +466,9 @@ void UlalapMaterials::Construct()
 
     //Plywood
     G4Material* Plywood = new G4Material("Plywood", 0.5459*g/cm3, 3);
-    Plywood->AddElement(C,6);
-    Plywood->AddElement(H,10);
-    Plywood->AddElement(O,15);
+    Plywood->AddElement(C,50);
+    Plywood->AddElement(H,6);
+    Plywood->AddElement(O,44);
     //PPL for shielding
     G4Material* PPL = new G4Material("PPL",0.855*g/cm3,nel=2);
     PPL->AddElement(C,3);
@@ -563,7 +602,25 @@ void UlalapMaterials::Construct()
     Grease->AddElement( H, 0.498 );
     Grease->AddElement( C, 0.502 );
     
-   
+  
+    G4Material* S460ML_Full = new G4Material("Steel_S460ML_Full", 7.85 * g/cm3, 15);
+
+    S460ML_Full->AddElement(Fe, 0.9675); // 96.75% (Balance)
+    S460ML_Full->AddElement(Mn, 0.0150); //  1.50%
+    S460ML_Full->AddElement(Si, 0.0040); //  0.40%
+    S460ML_Full->AddElement(Ni, 0.0040); //  0.40%
+    S460ML_Full->AddElement(Cu, 0.0030); //  0.30%
+    S460ML_Full->AddElement(Cr, 0.0020); //  0.20%
+    S460ML_Full->AddElement(C,  0.0014); //  0.14%
+    S460ML_Full->AddElement(Mo, 0.0010); //  0.10%
+    S460ML_Full->AddElement(V,  0.0008); //  0.08%
+    S460ML_Full->AddElement(Nb, 0.0003); //  0.03% (max 0.05%)
+    S460ML_Full->AddElement(Ti, 0.0003); //  0.03% (max 0.05%)
+    S460ML_Full->AddElement(Al, 0.0003); //  0.03% (min 0.02%)
+    S460ML_Full->AddElement(P,  0.00015);// 0.015% (max 0.025%)
+    S460ML_Full->AddElement(S,  0.00015);// 0.015% (max 0.020%)
+    S460ML_Full->AddElement(N,  0.0001); // 0.010% (max 0.025%)
+
 
     //Steel 080M40 (EN8)
     density = 7.87*g/cm3;
@@ -587,7 +644,7 @@ void UlalapMaterials::Construct()
     steel_SS304L->AddElement(Si,  0.750*perCent);
     steel_SS304L->AddElement(Mn,  2.000*perCent);
     steel_SS304L->AddElement(Cr,  19.000*perCent);
-    steel_SS304L->AddElement(Cr,  10.000*perCent);
+    steel_SS304L->AddElement(Ni,  10.000*perCent);
     steel_SS304L->AddElement(Fe, 68.045*perCent);
     steel_SS304L->GetIonisation()->SetMeanExcitationEnergy(320.7*eV); // ESTAR calculated mean excitation energy
 

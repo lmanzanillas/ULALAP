@@ -36,10 +36,14 @@ class EventAction : public G4UserEventAction
     void AddParticleKinAtLAr(G4double ke, 
                       G4double x, G4double y, G4double z,
                       G4double dirX, G4double dirY, G4double dirZ, G4int pdgCode);
-
+    
+    void AddInfoNeutronCapture(G4String volume, G4int Z, G4int A, G4double eNeutron,
+                           G4double x, G4double y, G4double z, G4double t);
+    /*
     void AddGammaKinAtLAr(G4double ke,
                       G4double x, G4double y, G4double z,
-                      G4double dirX, G4double dirY, G4double dirZ);
+                      G4double dirX, G4double dirY, G4double dir
+    */
 
   private:
 

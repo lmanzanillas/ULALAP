@@ -153,6 +153,20 @@ void RunAction::BeginOfRunAction(const G4Run* aRun) {
     fMan->CreateNtupleDColumn("dirZ");
     fMan->FinishNtuple();
 
+
+    fMan->CreateNtuple("NeutronCapture", "Neutron capture information");
+    fMan->CreateNtupleIColumn("EventID");     // 0
+    fMan->CreateNtupleSColumn("volume");      // 1  volume where the capture occurs
+    fMan->CreateNtupleIColumn("atNumber");    // 2  daughter Z
+    fMan->CreateNtupleIColumn("atMass");      // 3  daughter A
+    fMan->CreateNtupleDColumn("energy");      // 4  neutron kinetic energy before capture [eV]
+    fMan->CreateNtupleDColumn("xn");          // 5  [cm]
+    fMan->CreateNtupleDColumn("yn");          // 6  [cm]
+    fMan->CreateNtupleDColumn("zn");          // 7  [cm]
+    fMan->CreateNtupleDColumn("tn");          // 8  [us]
+    fMan->FinishNtuple();
+    
+    /*
     fMan->CreateNtuple("GammakinE", "GammaKinE");
     fMan->CreateNtupleIColumn("EventID");
     fMan->CreateNtupleDColumn("kinEgamma");
@@ -163,7 +177,7 @@ void RunAction::BeginOfRunAction(const G4Run* aRun) {
     fMan->CreateNtupleDColumn("dirY");
     fMan->CreateNtupleDColumn("dirZ");
     fMan->FinishNtuple();
-
+    */
 
     fMan->CreateNtuple("particlekinE", "particleKinE");
     fMan->CreateNtupleIColumn("EventID");
